@@ -1,0 +1,211 @@
+
+/* === Jujutsu Kaisen themed header === */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, #0a0014 0%, #1a0033 50%, #0a0014 100%);
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, transparent, #a855f7, #ec4899, #a855f7, transparent) 1;
+  box-shadow: 0 4px 30px rgba(168, 85, 247, 0.4);
+  font-family: "Cinzel", "Georgia", serif;
+}
+
+.encabezado::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(168, 85, 247, 0.15), transparent 50%),
+              radial-gradient(circle at 80% 50%, rgba(236, 72, 153, 0.15), transparent 50%);
+  pointer-events: none;
+}
+
+.encabezado img {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.9));
+  transition: transform 0.4s ease, filter 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.encabezado img:hover {
+  transform: rotate(360deg) scale(1.1);
+  filter: drop-shadow(0 0 20px rgba(236, 72, 153, 1));
+}
+
+.menu {
+  display: flex;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.menu a {
+  position: relative;
+  color: #e9d5ff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.25rem;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+}
+
+.menu a::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  transform: translateX(-50%);
+  transition: width 0.35s ease;
+  box-shadow: 0 0 10px #a855f7, 0 0 20px #ec4899;
+}
+
+.menu a::after {
+  content: "⛩";
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  transform: translateX(-50%) scale(0);
+  color: #ec4899;
+  font-size: 0.75rem;
+  transition: transform 0.35s ease;
+  text-shadow: 0 0 8px #ec4899;
+}
+
+.menu a:hover {
+  color: #fff;
+  text-shadow: 0 0 12px #ec4899, 0 0 24px #a855f7;
+}
+
+.menu a:hover::before {
+  width: 110%;
+}
+
+.menu a:hover::after {
+  transform: translateX(-50%) scale(1);
+}
+
+/* === Carrusel temática Jujutsu Kaisen === */
+.carrusel {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 3rem auto;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #0a0014;
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.5), 0 0 80px rgba(236, 72, 153, 0.25);
+  border: 2px solid rgba(168, 85, 247, 0.4);
+}
+
+.carrusel-track {
+  display: flex;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.carrusel-slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: clamp(260px, 55vw, 560px);
+}
+
+.carrusel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carrusel-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 2.5rem 3rem;
+  background: linear-gradient(transparent, rgba(10, 0, 20, 0.95));
+  color: #fff;
+  font-family: "Cinzel", serif;
+}
+
+.carrusel-caption h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+}
+
+.carrusel-caption p {
+  margin: 0.5rem 0 0;
+  color: #e9d5ff;
+  letter-spacing: 0.08em;
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+}
+
+.carrusel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 72, 153, 0.6);
+  background: rgba(10, 0, 20, 0.6);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+  transition: all 0.3s ease;
+}
+
+.carrusel-btn:hover {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  box-shadow: 0 0 25px #ec4899;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carrusel-btn.prev { left: 1rem; }
+.carrusel-btn.next { right: 1rem; }
+
+.carrusel-dots {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 2;
+}
+
+.carrusel-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(233, 213, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carrusel-dots .dot.active {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  box-shadow: 0 0 10px #ec4899;
+  width: 28px;
+  border-radius: 6px;
+}
